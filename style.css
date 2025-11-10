@@ -1,0 +1,402 @@
+/* ===== Global Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px 20px 20px 20px;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Animated background particles */
+body::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: drift 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes drift {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(50px, 50px);
+    }
+}
+
+/* ===== Container ===== */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 450px;
+}
+
+/* ===== Header ===== */
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+    animation: fadeInDown 0.6s ease;
+}
+
+.header h1 {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+}
+
+/* ===== Form Styling ===== */
+.weatherform {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.8s ease 0.2s both;
+}
+
+.cityinput {
+    flex: 1;
+    padding: 18px 24px;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    color: #333;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.cityinput:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    background: white;
+}
+
+.cityinput::placeholder {
+    color: #999;
+}
+
+button {
+    padding: 18px 32px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(245, 87, 108, 0.3);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(245, 87, 108, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ===== Weather Card ===== */
+.card {
+    padding: 40px 32px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeInUp 0.6s ease;
+    text-align: center;
+    color: white;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ===== Weather Card Content ===== */
+.cityDisplay {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.tempDisplay {
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin: 20px 0;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.humidityDisplay {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 12px 0;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.descDisplay {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    text-transform: capitalize;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.weatherEmoji {
+    font-size: 6rem;
+    line-height: 1;
+    margin: 20px 0;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ===== Error Card ===== */
+.errorCard {
+    background: rgba(239, 68, 68, 0.25) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.errorText {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    body {
+        padding: 25px 15px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .header p {
+        font-size: 0.9rem;
+    }
+
+    .cityinput {
+        padding: 16px 20px;
+        font-size: 1rem;
+    }
+
+    button {
+        padding: 16px 24px;
+        font-size: 1rem;
+    }
+
+    .card {
+        padding: 30px 24px;
+    }
+
+    .cityDisplay {
+        font-size: 1.9rem;
+    }
+
+    .tempDisplay {
+        font-size: 3.8rem;
+    }
+
+    .weatherEmoji {
+        font-size: 5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 4px;
+    }
+
+    .header p {
+        font-size: 0.8rem;
+    }
+
+    .header {
+        margin-bottom: 15px;
+    }
+
+    .weatherform {
+        flex-direction: column;
+        margin-bottom: 15px;
+        gap: 10px;
+    }
+
+    .cityinput {
+        padding: 14px 18px;
+        font-size: 0.95rem;
+        border-radius: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 0.95rem;
+        border-radius: 14px;
+    }
+
+    .cityDisplay {
+        font-size: 1.5rem;
+    }
+
+    .tempDisplay {
+        font-size: 2.8rem;
+        margin: 12px 0;
+    }
+
+    .weatherEmoji {
+        font-size: 4rem;
+        margin: 12px 0;
+    }
+
+    .card {
+        padding: 24px 18px;
+        border-radius: 20px;
+    }
+
+    .descDisplay {
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+    }
+
+    .humidityDisplay {
+        font-size: 0.95rem;
+        padding: 12px 16px;
+        margin: 10px 0;
+    }
+
+    .errorText {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .header h1 {
+        font-size: 1.3rem;
+    }
+
+    .header p {
+        font-size: 0.75rem;
+    }
+
+    .cityinput,
+    button {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+
+    .card {
+        padding: 20px 15px;
+    }
+
+    .cityDisplay {
+        font-size: 1.3rem;
+    }
+
+    .tempDisplay {
+        font-size: 2.5rem;
+        margin: 10px 0;
+    }
+
+    .weatherEmoji {
+        font-size: 3.5rem;
+        margin: 10px 0;
+    }
+
+    .descDisplay {
+        font-size: 0.85rem;
+    }
+
+    .humidityDisplay {
+        font-size: 0.85rem;
+        padding: 10px 14px;
+    }
+}
